@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教師プロフィール登録 - Teacher Profile Registration | Riso</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            margin-bottom: 40px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header .subtitle {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+
+        .campus-info {
+            background: #f8f9fa;
+            padding: 15px 30px;
+            border-bottom: 2px solid #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .campus-info .campus-display {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .campus-info .label {
+            font-weight: bold;
+            color: #495057;
+        }
+
+        .campus-info .value {
+            background: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: 2px solid #667eea;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .progress-bar-container {
+            background: #e9ecef;
+            padding: 20px 30px;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .progress-text {
+            font-size: 14px;
+            color: #495057;
+            font-weight: 600;
+        }
+
+        .progress-percentage {
+            font-size: 18px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: #dee2e6;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+            border-radius: 6px;
+        }
+
+        .form-content {
+            padding: 30px;
+        }
+
+        .instruction-box {
+            background: #e7f3ff;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 4px;
+        }
+
+        .instruction-box p {
+            color: #495057;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .instruction-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: "▶";
+            font-size: 16px;
+        }
+
+        .section-description {
+            font-size: 14px;
+            color: #6c757d;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #212529;
+            font-size: 15px;
+        }
+
+        .required::after {
+            content: " *";
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="number"],
+        input[type="file"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #ced4da;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            min-height: 48px;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+
+        input:disabled {
+            background-color: #e9ecef;
+            cursor: not-allowed;
+        }
+
+        .help-text {
+            font-size: 13px;
+            color: #6c757d;
+            margin-top: 5px;
+        }
+
+        .error-message {
+            color: #dc3545;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+            font-weight: 500;
+        }
+
+        .form-group.error input,
+        .form-group.error select,
+        .form-group.error textarea {
+            border-color: #dc3545;
+            background-color: #fff5f5;
+        }
+
+        .form-group.error .error-message {
+            display: block;
+        }
+
+        .form-group.valid input,
+        .form-group.valid select {
+            border-color: #28a745;
+        }
+
+        /* Subject Selection Table */
+        .subject-table-container {
+            border: 2px solid #ced4da;
+            border-radius: 8px;
+            background: white;
+            overflow-x: auto;
+        }
+
+        .subject-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .subject-table thead th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .subject-table thead th:last-child {
+            text-align: center;
+        }
+
+        .subject-table tbody tr {
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .subject-table tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        .subject-table tbody td {
+            padding: 12px;
+        }
+
+        .subject-table .category-row {
+            background: #f0f4ff;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .subject-table .category-row td {
+            padding: 8px 12px;
+        }
+
+        .subject-level-select {
+            width: 100px;
+            padding: 8px 12px;
+            border: 2px solid #ced4da;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            background: white;
+            text-align: center;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 8px center;
+            background-size: 16px;
+            padding-right: 32px;
+        }
+
+        .subject-level-select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .subject-level-select option {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .timeslot-select {
+            width: 80px;
+            padding: 6px 10px;
+            border: 2px solid #ced4da;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            background: white;
+            text-align: center;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 6px center;
+            background-size: 14px;
+            padding-right: 28px;
+        }
+
+        .timeslot-select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .timeslot-select option {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .subject-search {
+            padding: 15px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .subject-search input {
+            background: white;
+        }
+
+        .subject-count {
+            padding: 10px 15px;
+            background: #e7f3ff;
+            border-top: 2px solid #667eea;
+            font-weight: 600;
+            color: #495057;
+            text-align: center;
+        }
+
+        /* Availability Calendar */
+        .availability-calendar {
+            border: 2px solid #ced4da;
+            border-radius: 8px;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .calendar-instructions {
+            font-size: 13px;
+            color: #6c757d;
+            margin-bottom: 15px;
+        }
+
+        .calendar-grid {
+            overflow-x: auto;
+        }
+
+        .calendar-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .calendar-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px;
+            font-size: 14px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .calendar-table td {
+            border: 1px solid #dee2e6;
+            padding: 8px;
+            text-align: center;
+        }
+
+        .calendar-table .time-cell {
+            background: #f8f9fa;
+            font-weight: 600;
+            font-size: 12px;
+            color: #495057;
+            padding: 10px 8px;
+            white-space: nowrap;
+            text-align: left;
+        }
+
+        .calendar-legend {
+            display: flex;
+            gap: 20px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .legend-symbol {
+            width: 32px;
+            height: 32px;
+            border-radius: 4px;
+            border: 1px solid #dee2e6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .legend-symbol.maru {
+            background: #d4edda;
+            color: #28a745;
+        }
+
+        .legend-symbol.sankaku {
+            background: #fff3cd;
+            color: #ffc107;
+        }
+
+        .legend-symbol.batsu {
+            background: #f8d7da;
+            color: #dc3545;
+        }
+
+        .calendar-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 14px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-1px);
+        }
+
+        /* Submit Section */
+        .submit-section {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #e9ecef;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            min-height: 56px;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-button:active {
+            transform: translateY(0);
+        }
+
+        .submit-button:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+            animation: slideUp 0.3s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-content .icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .modal-content h2 {
+            font-size: 26px;
+            color: #212529;
+            margin-bottom: 15px;
+        }
+
+        .modal-content p {
+            font-size: 16px;
+            color: #495057;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .confirmation-data {
+            text-align: left;
+            margin-top: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .confirmation-section {
+            margin-bottom: 20px;
+        }
+
+        .confirmation-section h3 {
+            font-size: 16px;
+            color: #667eea;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 5px;
+        }
+
+        .confirmation-field {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid #dee2e6;
+            font-size: 14px;
+        }
+
+        .confirmation-field:last-child {
+            border-bottom: none;
+        }
+
+        .field-label {
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .field-value {
+            color: #212529;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .modal-actions button {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-cancel {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-cancel:hover {
+            background: #5a6268;
+        }
+
+        .btn-confirm {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-confirm:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .success-icon {
+            animation: scaleIn 0.5s ease;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+            }
+            to {
+                transform: scale(1);
+            }
+        }
+
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .form-content {
+                padding: 20px;
+            }
+
+            .timeslot-select {
+                width: 70px;
+                font-size: 14px;
+                padding: 5px 8px;
+                padding-right: 24px;
+            }
+
+            .calendar-table th,
+            .calendar-table .time-cell {
+                font-size: 10px;
+                padding: 6px 4px;
+            }
+
+            .confirmation-field {
+                grid-template-columns: 1fr;
+                gap: 5px;
+            }
+
+            .campus-info {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .progress-bar-container {
+                padding: 15px 20px;
+            }
+        }
+
+        /* Auto-save indicator */
+        .auto-save-indicator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: none;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            z-index: 999;
+        }
+
+        .auto-save-indicator.show {
+            display: flex;
+            animation: slideInUp 0.3s ease;
+        }
+
+        @keyframes slideInUp {
+            from {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .spinner {
+            width: 16px;
+            height: 16px;
+            border: 2px solid #667eea;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>教師プロフィール登録</h1>
+            <p class="subtitle">Teacher Profile Registration</p>
+        </div>
+
+        <div class="campus-info">
+            <div class="campus-display">
+                <span class="label">校舎 / Campus:</span>
+                <span class="value" id="campusValue">Shibuya</span>
+            </div>
+            <div class="progress-percentage" id="headerProgress">0%</div>
+        </div>
+
+        <div class="progress-bar-container">
+            <div class="progress-info">
+                <span class="progress-text">プロフィール完成度 / Profile Completeness</span>
+                <span class="progress-percentage" id="progressPercentage">0%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <div class="form-content">
+            <div class="instruction-box">
+                <p>👨‍🏫 教師の皆様へ：以下の情報をご入力ください。学歴、指導可能科目、および指導可能時間を更新できます。</p>
+                <p><strong>For Teachers:</strong> Please fill out the information below. Update your educational background, eligible subjects, and availability.</p>
+                <p>💾 フォームは60秒ごとに自動保存されます。後で続きから入力することも可能です。</p>
+            </div>
+
+            <form id="teacherForm">
+                <!-- Section 1: Educational Background -->
+                <div class="section">
+                    <div class="section-title">学歴 / Educational Background</div>
+                    <p class="section-description">卒業した学校をご入力ください。 / Please enter your educational history.</p>
+
+                    <div class="form-group">
+                        <label for="juniorHighSchool">卒業中学校 / Graduated Junior High School</label>
+                        <input type="text" id="juniorHighSchool" name="juniorHighSchool" placeholder="例: ○○市立△△中学校">
+                        <span class="help-text">卒業した中学校名を入力してください / Enter the name of your junior high school</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="highSchool">卒業高校 / Graduated High School</label>
+                        <input type="text" id="highSchool" name="highSchool" placeholder="例: ○○県立△△高等学校">
+                        <span class="help-text">卒業した高校名を入力してください / Enter the name of your high school</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="university">卒業（在籍）大学 / Graduated (Current) University</label>
+                        <input type="text" id="university" name="university" placeholder="例: ○○大学 △△学部">
+                        <span class="help-text">卒業した、または在籍中の大学名を入力してください / Enter your university (graduated or current)</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="postgraduate">大学院 / Postgraduate School</label>
+                        <input type="text" id="postgraduate" name="postgraduate" placeholder="例: ○○大学大学院 △△研究科">
+                        <span class="help-text">該当する場合は大学院名を入力してください / Enter postgraduate school if applicable</span>
+                    </div>
+                </div>
+
+                <!-- Section 2: Eligible Subjects -->
+                <div class="section">
+                    <div class="section-title">指導可能科目 / Eligible Subjects</div>
+                    <p class="section-description">指導可能な科目の欄に ◯（可能）または △（条件付き可能）を選択してください。<br>
+                        Select ◯ (available) or △ (conditionally available) for eligible subjects.</p>
+
+                    <div class="subject-table-container">
+                        <div class="subject-search">
+                            <input type="text" id="subjectSearch" placeholder="🔍 科目を検索 / Search subjects...">
+                        </div>
+
+                        <table class="subject-table">
+                            <thead>
+                                <tr>
+                                    <th>科目 / Subject</th>
+                                    <th style="text-align: center; width: 200px;">指導レベル / Teaching Level</th>
+                                </tr>
+                            </thead>
+                            <tbody id="subjectTableBody">
+                                <!-- Elementary School -->
+                                <tr class="category-row">
+                                    <td colspan="2">🎒 小学生 / Elementary School</td>
+                                </tr>
+                                <tr class="subject-row" data-subject-name="算数 Math">
+                                    <td>算数 / Math</td>
+                                    <td style="text-align: center;">
+                                        <select class="subject-level-select" name="elem-math">
+                                            <option value="">-</option>
+                                            <option value="sankaku">△</option>
+                                            <option value="maru">◯</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr class="subject-row" data-subject-name="国語 Japanese">
+                                    <td>国語 / Japanese</td>
+                                    <td style="text-align: center;">
+                                        <select class="subject-level-select" name="elem-japanese">
+                                            <option value="">-</option>
+                                            <option value="sankaku">△</option>
+                                            <option value="maru">◯</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr class="subject-row" data-subject-name="英語 English">
+                                    <td>英語 / English</td>
+                                    <td style="text-align: center;">
+                                        <select class="subject-level-select" name="elem-english">
+                                            <option value="">-</option>
+                                            <option value="sankaku">△</option>
+                                            <option value="maru">◯</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr class="subject-row" data-subject-name="理科 Science">
+                                    <td>理科 / Science</td>
+                                    <td style="text-align: center;">
+                                        <select class="subject-level-select" name="elem-science">
+                                            <option value="">-</option>
+                                            <option value="sankaku">△</option>
+                                            <option value="maru">◯</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr class="subject-row" data-subject-name="社会 Social Studies">
+                                    <td>社会 / Social Studies</td>
+                                    <td style="text-align: center;">
+                                        <select class="subject-level-select" name="elem-social">
+                                            <option value="">-</option>
+                                            <option value="sankaku">△</option>
+                                            <option value="maru">◯</option>
+                                        </select>
+                                    </td>
+                                </tr>
+
+                                <!-- Middle School -->
+                                <tr class="category-row">
+                                    <td colspan="2">📚 中学生 / Middle School</td>
+                                </tr>
+                                <tr class="subject-row" data-subject-name="数学 Mathematics">
+                                    <td>数学 / Mathematics</td>
+                                    <td style="text-align: center;">
+                                        <select class="subject-level-select" name="middle-math">
+                                            <option value="">-</option>
+                                            <option value="sankaku">△</option>
+                                            <option value="maru">◯</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr class="subject-row" data-subject-name="国語 Japanese">
+                                    <td>国語 / Japanese</td>
+                                    <td style="text-align: center;">
+                                        <select class="subject-level-select" name="middle-japanese">
+                                            <option value="">-</option>
+                                            <option value="sankaku">△</option>
+                                            <option value="maru">◯</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr class="subject-row" data-subject-name="英語 English">
+                                    <td>英語 / English</td>
+                                    <td style="text-align: center;">
+                                        <select class="subject-level-select" name="middle-english">
+                                            <option value="">-</option>
+                                            <option value="sankaku">△</option>
+                                            <option value="maru">◯</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr class="subject-row" data-subject-name="理科 Science">
+                                    <td>理科 / Science</td>
+                                    <td style="text-align: center;">
+                                        <select class="subject-level-select" name="middle-science">
+                                            <option value="">-</option>
+                                            <option value="sankaku">△</option>
+                                            <option value="maru">◯</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr class="subject-row" data-subject-name="社会 Social Studies">
+                                    <td>社会 / Social Studies</td>
+                                    <td style="text-align: center;">
+                                        <select class="subject-level-select" name="middle-social">
+                                            <option value="">-</option>
+                                            <option value="sankaku">△</option>
+                                            <option value="maru">◯</option>
+                                        </select>
+                                    </td>
+                                </tr>
+
+                                <!-- High School -->
+                                <tr class="category-row">
+                                    <td colspan="2">🎓 高校生 / High School</td>
+                                </tr>
+                                <tr class="subject-row" data-subject-name="数学IA Math IA">
+                                    <td>数学 I・A / Math I・A</td>
+                                    <td style="text-align: center;">
+                                        <select class="subject-level-select" name="high-math1">
+                                            <option value="">-</option>
+                                            <option value="sankaku">△</option>
+                                            <option value="maru">◯</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr class="subject-row" data-subject-name="数学IIB Math IIB">
+                                    <td>数学 II・B / Math II・B</td>
+                                    <td style="text-align: center;">
+                                        <select class="subject-level-select" name="high-math2">
+                                            <option value="">-</option>
+                                            <option value="sankaku">△</option>
+                                            <option value="maru">◯</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr class="subject-row" data-subject-name="数学III Math III">
+                                    <td>数学 III / Math III</td>
+                                    <td style="text-align: center;">
+                                        <select class="subject-level-select" name="high-math3">
+                                            <option value="">-</option>
+                                            <option value="sankaku">△</option>
+                                            <option value="maru">◯</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr class="subject-row" data-subject-name="英語 English">
+                                    <td>英語 / English</td>
+                                    <td style="text-align: center;">
+                                        <select class="subject-level-select" name="high-english">
+                                            <option value="">-</option>
+                                            <option value="sankaku">△</option>
+                                            <option value="maru">◯</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr class="subject-row" data-subject-name="物理 Physics">
+                                    <td>物理 / Physics</td>
+                                    <td style="text-align: center;">
+                                        <select class="subject-level-select" name="high-physics">
+                                            <option value="">-</option>
+                                            <option value="sankaku">△</option>
+                                            <option value="maru">◯</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr class="subject-row" data-subject-name="化学 Chemistry">
+                                    <td>化学 / Chemistry</td>
+                                    <td style="text-align: center;">
+                                        <select class="subject-level-select" name="high-chemistry">
+                                            <option value="">-</option>
+                                            <option value="sankaku">△</option>
+                                            <option value="maru">◯</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr class="subject-row" data-subject-name="生物 Biology">
+                                    <td>生物 / Biology</td>
+                                    <td style="text-align: center;">
+                                        <select class="subject-level-select" name="high-biology">
+                                            <option value="">-</option>
+                                            <option value="sankaku">△</option>
+                                            <option value="maru">◯</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr class="subject-row" data-subject-name="現代文 Modern Japanese">
+                                    <td>現代文 / Modern Japanese</td>
+                                    <td style="text-align: center;">
+                                        <select class="subject-level-select" name="high-modern-japanese">
+                                            <option value="">-</option>
+                                            <option value="sankaku">△</option>
+                                            <option value="maru">◯</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr class="subject-row" data-subject-name="古文漢文 Classical Japanese">
+                                    <td>古文・漢文 / Classical Japanese</td>
+                                    <td style="text-align: center;">
+                                        <select class="subject-level-select" name="high-classical">
+                                            <option value="">-</option>
+                                            <option value="sankaku">△</option>
+                                            <option value="maru">◯</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="subject-count">
+                            選択済み科目: <strong><span id="selectedSubjectCount">0</span></strong> 科目 /
+                            Selected Subjects: <strong><span id="selectedSubjectCountEn">0</span></strong> subjects
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Availability -->
+                <div class="section">
+                    <div class="section-title">指導可能時間 / Available Weekday & Timeslot</div>
+                    <p class="section-description">指導可能な曜日と時間帯を選択してください。 / Select your available weekdays and time slots.</p>
+
+                    <div class="availability-calendar">
+                        <div class="calendar-header">
+                            <strong>週間スケジュール / Weekly Schedule</strong>
+                        </div>
+                        <p class="calendar-instructions">
+                            💡 各タイムスロットのドロップダウンから可否を選択してください。<br>
+                            Select availability status from dropdown for each timeslot.<br>
+                            <strong>◯</strong> レギュラー可能 / <strong>△</strong> スポット可能 / <strong>×</strong> 不可 / <strong>-</strong> 未選択
+                        </p>
+
+                        <div class="calendar-grid">
+                            <table class="calendar-table">
+                                <thead>
+                                    <tr>
+                                        <th>時間帯 / Timeslot</th>
+                                        <th>月 / Mon</th>
+                                        <th>火 / Tue</th>
+                                        <th>水 / Wed</th>
+                                        <th>木 / Thu</th>
+                                        <th>金 / Fri</th>
+                                        <th>土 / Sat</th>
+                                        <th>日 / Sun</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="calendarBody">
+                                    <!-- Will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="calendar-legend">
+                            <div class="legend-item">
+                                <div class="legend-symbol maru">◯</div>
+                                <span>レギュラー可能 / Available for regular lessons</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-symbol sankaku">△</div>
+                                <span>スポット可能 / Available for spot lessons</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-symbol batsu">×</div>
+                                <span>不可 / Not available</span>
+                            </div>
+                        </div>
+
+                        <div class="calendar-actions">
+                            <button type="button" class="btn-small btn-secondary" id="clearAvailability">すべてクリア / Clear All</button>
+                            <button type="button" class="btn-small btn-secondary" id="fillWeekdays">平日を選択 / Select Weekdays</button>
+                            <button type="button" class="btn-small btn-secondary" id="fillWeekends">週末を選択 / Select Weekends</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Section -->
+                <div class="submit-section">
+                    <button type="submit" class="submit-button" id="submitButton">
+                        送信する / Submit
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal" id="confirmationModal">
+        <div class="modal-content">
+            <div class="icon">📋</div>
+            <h2>入力内容の確認 / Confirmation</h2>
+            <p>以下の内容で送信してもよろしいですか？<br>Please confirm the information below before submitting.</p>
+
+            <div class="confirmation-data" id="confirmationData">
+                <!-- Will be populated by JavaScript -->
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel" id="cancelSubmit">キャンセル / Cancel</button>
+                <button type="button" class="btn-confirm" id="confirmSubmit">送信する / Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="icon success-icon">✅</div>
+            <h2>登録完了！ / Registration Complete!</h2>
+            <p>プロフィール登録が完了しました。<br>Your profile has been successfully submitted.</p>
+            <p style="margin-top: 15px;">管理者による承認まで1-2営業日お待ちください。<br>Please allow 1-2 business days for admin approval.</p>
+            <p style="margin-top: 15px; font-size: 14px; color: #6c757d;">
+                登録ID: <strong id="submissionId">T-2026-0001</strong><br>
+                承認完了後、メールでご連絡いたします。<br>
+                You will receive an email notification once approved.
+            </p>
+            <div class="modal-actions">
+                <button type="button" class="btn-confirm" onclick="location.reload()">閉じる / Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auto-save Indicator -->
+    <div class="auto-save-indicator" id="autoSaveIndicator">
+        <div class="spinner"></div>
+        <span>自動保存中... / Auto-saving...</span>
+    </div>
+
+    <script>
+        // Get URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const campus = urlParams.get('campus') || 'Shibuya';
+        document.getElementById('campusValue').textContent = campus;
+
+        // Form data storage
+        let formData = {};
+        let availabilityData = {};
+        let selectedSubjects = {}; // Changed to object to store level (maru/sankaku)
+
+        // Progress tracking
+        const requiredFields = [
+            // No required fields - all educational background fields are optional
+            // Progress is based on completion of sections
+        ];
+
+        function updateProgress() {
+            let totalSections = 3;
+            let completedSections = 0;
+
+            // Section 1: Educational Background (count filled fields)
+            const eduFields = ['juniorHighSchool', 'highSchool', 'university', 'postgraduate'];
+            const filledEduFields = eduFields.filter(id => {
+                const field = document.getElementById(id);
+                return field && field.value.trim();
+            }).length;
+
+            if (filledEduFields > 0) {
+                completedSections += filledEduFields / eduFields.length;
+            }
+
+            // Section 2: Subjects
+            if (Object.keys(selectedSubjects).length > 0) {
+                completedSections += 1;
+            }
+
+            // Section 3: Availability
+            const availSlots = Object.keys(availabilityData).length;
+            if (availSlots >= 5) {
+                completedSections += 1;
+            }
+
+            const percentage = Math.min(100, Math.round((completedSections / totalSections) * 100));
+
+            document.getElementById('progressPercentage').textContent = percentage + '%';
+            document.getElementById('headerProgress').textContent = percentage + '%';
+            document.getElementById('progressFill').style.width = percentage + '%';
+        }
+
+        // Initialize availability calendar
+        function initCalendar() {
+            const timeslots = [
+                { code: 'S', time: '8:50 ~ 10:10' },
+                { code: 'A', time: '10:20 ~ 11:40' },
+                { code: 'B', time: '11:50 ~ 13:10' },
+                { code: 'C', time: '13:20 ~ 14:40' },
+                { code: 'D', time: '14:50 ~ 16:10' },
+                { code: 'E', time: '16:20 ~ 17:40' },
+                { code: 'F', time: '17:50 ~ 19:10' },
+                { code: 'G', time: '19:20 ~ 20:40' }
+            ];
+
+            const days = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+            const tbody = document.getElementById('calendarBody');
+
+            timeslots.forEach(slot => {
+                const row = document.createElement('tr');
+                const timeCell = document.createElement('td');
+                timeCell.className = 'time-cell';
+                timeCell.innerHTML = `<strong>${slot.code}</strong><br><span style="font-size: 11px;">${slot.time}</span>`;
+                row.appendChild(timeCell);
+
+                days.forEach(day => {
+                    const cell = document.createElement('td');
+                    const select = document.createElement('select');
+                    select.className = 'timeslot-select';
+                    select.dataset.day = day;
+                    select.dataset.timeslot = slot.code;
+
+                    // Add options
+                    const options = [
+                        { value: '', text: '-', title: '未選択 / Not selected' },
+                        { value: 'batsu', text: '×', title: '不可 / Not available' },
+                        { value: 'sankaku', text: '△', title: 'スポット可能 / Available for spot' },
+                        { value: 'maru', text: '◯', title: 'レギュラー可能 / Available for regular' }
+                    ];
+
+                    options.forEach(opt => {
+                        const option = document.createElement('option');
+                        option.value = opt.value;
+                        option.textContent = opt.text;
+                        option.title = opt.title;
+                        select.appendChild(option);
+                    });
+
+                    select.addEventListener('change', handleTimeslotChange);
+                    cell.appendChild(select);
+                    row.appendChild(cell);
+                });
+
+                tbody.appendChild(row);
+            });
+        }
+
+        function handleTimeslotChange(e) {
+            const select = e.target;
+            const key = `${select.dataset.day}-${select.dataset.timeslot}`;
+            const status = select.value;
+
+            // Update data
+            if (status === '' || status === 'batsu') {
+                delete availabilityData[key];
+            } else {
+                availabilityData[key] = {
+                    day: select.dataset.day,
+                    timeslot: select.dataset.timeslot,
+                    status: status
+                };
+            }
+            updateProgress();
+        }
+
+        // Calendar actions
+        document.getElementById('clearAvailability').addEventListener('click', () => {
+            document.querySelectorAll('.timeslot-select').forEach(select => {
+                select.value = '';
+            });
+            availabilityData = {};
+            updateProgress();
+        });
+
+        document.getElementById('fillWeekdays').addEventListener('click', () => {
+            const weekdays = ['mon', 'tue', 'wed', 'thu', 'fri'];
+            const eveningSlots = ['E', 'F', 'G']; // Evening timeslots
+            document.querySelectorAll('.timeslot-select').forEach(select => {
+                if (weekdays.includes(select.dataset.day) && eveningSlots.includes(select.dataset.timeslot)) {
+                    select.value = 'maru';
+                    const key = `${select.dataset.day}-${select.dataset.timeslot}`;
+                    availabilityData[key] = {
+                        day: select.dataset.day,
+                        timeslot: select.dataset.timeslot,
+                        status: 'maru'
+                    };
+                }
+            });
+            updateProgress();
+        });
+
+        document.getElementById('fillWeekends').addEventListener('click', () => {
+            const weekends = ['sat', 'sun'];
+            const daytimeSlots = ['S', 'A', 'B', 'C', 'D', 'E']; // Daytime timeslots
+            document.querySelectorAll('.timeslot-select').forEach(select => {
+                if (weekends.includes(select.dataset.day) && daytimeSlots.includes(select.dataset.timeslot)) {
+                    select.value = 'maru';
+                    const key = `${select.dataset.day}-${select.dataset.timeslot}`;
+                    availabilityData[key] = {
+                        day: select.dataset.day,
+                        timeslot: select.dataset.timeslot,
+                        status: 'maru'
+                    };
+                }
+            });
+            updateProgress();
+        });
+
+        // Subject selection
+        const subjectSelects = document.querySelectorAll('.subject-level-select');
+        subjectSelects.forEach(select => {
+            select.addEventListener('change', (e) => {
+                const subjectName = e.target.name;
+                const level = e.target.value;
+
+                if (level === '') {
+                    delete selectedSubjects[subjectName];
+                } else {
+                    selectedSubjects[subjectName] = level;
+                }
+
+                updateSubjectCount();
+                updateProgress();
+            });
+        });
+
+        function updateSubjectCount() {
+            const count = Object.keys(selectedSubjects).length;
+            document.getElementById('selectedSubjectCount').textContent = count;
+            document.getElementById('selectedSubjectCountEn').textContent = count;
+        }
+
+        // Subject search
+        document.getElementById('subjectSearch').addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            document.querySelectorAll('.subject-row').forEach(row => {
+                const subjectName = row.dataset.subjectName.toLowerCase();
+                if (subjectName.includes(searchTerm)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+
+        // Validation (minimal - all fields are optional)
+        const validationRules = {
+            // All educational background fields are optional
+            // No strict validation rules needed
+        };
+
+        Object.keys(validationRules).forEach(fieldId => {
+            const field = document.getElementById(fieldId);
+            if (field) {
+                field.addEventListener('blur', () => validateField(fieldId));
+                field.addEventListener('input', () => {
+                    updateProgress();
+                    // Auto-save simulation
+                    clearTimeout(window.autoSaveTimer);
+                    window.autoSaveTimer = setTimeout(showAutoSave, 500);
+                });
+            }
+        });
+
+        function validateField(fieldId) {
+            const field = document.getElementById(fieldId);
+            const formGroup = field.closest('.form-group');
+            const rules = validationRules[fieldId];
+
+            if (!rules) return true;
+
+            formGroup.classList.remove('error', 'valid');
+
+            if (rules.required && !field.value.trim()) {
+                formGroup.classList.add('error');
+                const errorMsg = formGroup.querySelector('.error-message');
+                if (errorMsg) errorMsg.textContent = rules.message;
+                return false;
+            }
+
+            if (field.value && rules.pattern && !rules.pattern.test(field.value)) {
+                formGroup.classList.add('error');
+                const errorMsg = formGroup.querySelector('.error-message');
+                if (errorMsg) errorMsg.textContent = rules.message;
+                return false;
+            }
+
+            if (field.value.trim()) {
+                formGroup.classList.add('valid');
+            }
+
+            return true;
+        }
+
+        function showAutoSave() {
+            const indicator = document.getElementById('autoSaveIndicator');
+            indicator.classList.add('show');
+            setTimeout(() => {
+                indicator.classList.remove('show');
+            }, 2000);
+        }
+
+        // Form submission
+        document.getElementById('teacherForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Validate - at least subjects or availability should be filled
+            let isValid = true;
+
+            if (Object.keys(selectedSubjects).length === 0 && Object.keys(availabilityData).length === 0) {
+                alert('指導可能科目または指導可能時間を入力してください。\nPlease fill in at least eligible subjects or availability.');
+                isValid = false;
+                return;
+            }
+
+            if (Object.keys(selectedSubjects).length === 0) {
+                if (!confirm('指導可能科目が選択されていません。このまま送信しますか？\nNo subjects selected. Continue anyway?')) {
+                    return;
+                }
+            }
+
+            if (Object.keys(availabilityData).length < 5) {
+                if (!confirm('指導可能時間が少ないようです。このまま送信しますか？\nLimited availability slots. Continue anyway?')) {
+                    return;
+                }
+            }
+
+            // Collect form data
+            formData = {
+                campus: campus,
+                juniorHighSchool: document.getElementById('juniorHighSchool').value,
+                highSchool: document.getElementById('highSchool').value,
+                university: document.getElementById('university').value,
+                postgraduate: document.getElementById('postgraduate').value,
+                subjects: selectedSubjects,
+                availability: availabilityData
+            };
+
+            // Show confirmation modal
+            showConfirmation();
+        });
+
+        function showConfirmation() {
+            const confirmationData = document.getElementById('confirmationData');
+
+            let educationHTML = '';
+            if (formData.juniorHighSchool) educationHTML += `<div class="confirmation-field"><span class="field-label">中学校:</span><span class="field-value">${formData.juniorHighSchool}</span></div>`;
+            if (formData.highSchool) educationHTML += `<div class="confirmation-field"><span class="field-label">高校:</span><span class="field-value">${formData.highSchool}</span></div>`;
+            if (formData.university) educationHTML += `<div class="confirmation-field"><span class="field-label">大学:</span><span class="field-value">${formData.university}</span></div>`;
+            if (formData.postgraduate) educationHTML += `<div class="confirmation-field"><span class="field-label">大学院:</span><span class="field-value">${formData.postgraduate}</span></div>`;
+
+            if (!educationHTML) {
+                educationHTML = '<div class="confirmation-field"><span class="field-value" style="color: #6c757d;">学歴情報は入力されていません / No educational background entered</span></div>';
+            }
+
+            // Build subject list with levels
+            let subjectsHTML = '';
+            const subjectCount = Object.keys(selectedSubjects).length;
+            if (subjectCount > 0) {
+                const subjectList = Object.entries(selectedSubjects).map(([name, level]) => {
+                    const levelSymbol = level === 'maru' ? '◯' : '△';
+                    const levelColor = level === 'maru' ? '#28a745' : '#ffc107';
+                    return `<span style="color: ${levelColor}; font-weight: bold;">${levelSymbol}</span> ${name}`;
+                }).join('<br>');
+                subjectsHTML = `<div class="confirmation-field"><span class="field-value">${subjectList}</span></div>`;
+            } else {
+                subjectsHTML = '<div class="confirmation-field"><span class="field-value" style="color: #6c757d;">科目未選択 / No subjects selected</span></div>';
+            }
+
+            // Build availability summary
+            const maruCount = Object.values(availabilityData).filter(slot => slot.status === 'maru').length;
+            const sankakuCount = Object.values(availabilityData).filter(slot => slot.status === 'sankaku').length;
+            const totalSlots = Object.keys(availabilityData).length;
+
+            let availabilityHTML = '';
+            if (totalSlots > 0) {
+                availabilityHTML = `
+                    <div class="confirmation-field">
+                        <span class="field-label">合計コマ数:</span>
+                        <span class="field-value">${totalSlots}コマ / ${totalSlots} slots</span>
+                    </div>
+                    <div class="confirmation-field">
+                        <span class="field-label">内訳:</span>
+                        <span class="field-value">
+                            <span style="color: #28a745; font-weight: bold;">◯ ${maruCount}</span> /
+                            <span style="color: #ffc107; font-weight: bold;">△ ${sankakuCount}</span>
+                        </span>
+                    </div>
+                `;
+            } else {
+                availabilityHTML = '<div class="confirmation-field"><span class="field-value" style="color: #6c757d;">時間未選択 / No availability selected</span></div>';
+            }
+
+            confirmationData.innerHTML = `
+                <div class="confirmation-section">
+                    <h3>🎓 学歴 / Educational Background</h3>
+                    ${educationHTML}
+                </div>
+
+                <div class="confirmation-section">
+                    <h3>📚 指導可能科目 / Eligible Subjects (${subjectCount}科目 / ${subjectCount} subjects)</h3>
+                    ${subjectsHTML}
+                </div>
+
+                <div class="confirmation-section">
+                    <h3>📅 指導可能時間 / Availability</h3>
+                    ${availabilityHTML}
+                </div>
+            `;
+
+            document.getElementById('confirmationModal').classList.add('show');
+        }
+
+        document.getElementById('cancelSubmit').addEventListener('click', () => {
+            document.getElementById('confirmationModal').classList.remove('show');
+        });
+
+        document.getElementById('confirmSubmit').addEventListener('click', () => {
+            // Hide confirmation modal
+            document.getElementById('confirmationModal').classList.remove('show');
+
+            // Simulate submission
+            console.log('Submitting form data:', formData);
+
+            // Generate submission ID
+            const submissionId = 'T-' + new Date().getFullYear() + '-' + String(Math.floor(Math.random() * 10000)).padStart(4, '0');
+            document.getElementById('submissionId').textContent = submissionId;
+
+            // Show success modal
+            setTimeout(() => {
+                document.getElementById('successModal').classList.add('show');
+            }, 500);
+        });
+
+        // Initialize
+        initCalendar();
+        updateProgress();
+
+        // Add input listeners to all form fields for progress tracking
+        document.querySelectorAll('input, select, textarea').forEach(field => {
+            field.addEventListener('input', updateProgress);
+        });
+    </script>
+</body>
+</html>
