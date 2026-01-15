@@ -415,6 +415,7 @@
 
         .calendar-grid {
             overflow-x: auto;
+            -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
         }
 
         .calendar-table {
@@ -423,6 +424,7 @@
             background: white;
             border-radius: 8px;
             overflow: hidden;
+            position: relative;
         }
 
         .calendar-table th {
@@ -434,12 +436,22 @@
             font-weight: 600;
         }
 
+        /* Sticky first column header */
+        .calendar-table th:first-child {
+            position: sticky;
+            left: 0;
+            z-index: 10;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 2px 0 4px rgba(0, 0, 0, 0.1);
+        }
+
         .calendar-table td {
             border: 1px solid #dee2e6;
             padding: 8px;
             text-align: center;
         }
 
+        /* Sticky first column cells (timeslot column) */
         .calendar-table .time-cell {
             background: #f8f9fa;
             font-weight: 600;
@@ -448,6 +460,10 @@
             padding: 10px 8px;
             white-space: nowrap;
             text-align: left;
+            position: sticky;
+            left: 0;
+            z-index: 5;
+            box-shadow: 2px 0 4px rgba(0, 0, 0, 0.05);
         }
 
         .calendar-legend {
@@ -734,6 +750,33 @@
             .calendar-table .time-cell {
                 font-size: 10px;
                 padding: 6px 4px;
+            }
+
+            /* Sticky timeslot column on mobile */
+            .calendar-table th:first-child,
+            .calendar-table .time-cell {
+                min-width: 80px;
+                max-width: 80px;
+            }
+
+            /* Adjust day columns for mobile */
+            .calendar-table th:not(:first-child) {
+                min-width: 70px;
+            }
+
+            /* Ensure horizontal scrolling hint on mobile */
+            .calendar-grid {
+                position: relative;
+            }
+
+            .calendar-grid::after {
+                content: '← スクロール / Scroll →';
+                display: block;
+                text-align: center;
+                font-size: 11px;
+                color: #6c757d;
+                margin-top: 8px;
+                font-style: italic;
             }
 
             .confirmation-field {
