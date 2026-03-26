@@ -77,47 +77,7 @@
             font-weight: bold;
         }
 
-        .progress-bar-container {
-            background: #e9ecef;
-            padding: 20px 30px;
-            border-bottom: 2px solid #dee2e6;
-        }
-
-        .progress-info {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-        }
-
-        .progress-text {
-            font-size: 14px;
-            color: #495057;
-            font-weight: 600;
-        }
-
-        .progress-percentage {
-            font-size: 18px;
-            font-weight: bold;
-            color: #667eea;
-        }
-
-        .progress-bar {
-            width: 100%;
-            height: 12px;
-            background: #dee2e6;
-            border-radius: 6px;
-            overflow: hidden;
-        }
-
-        .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
-            transition: width 0.3s ease;
-            border-radius: 6px;
-        }
-
-        .form-content {
+.form-content {
             padding: 30px;
         }
 
@@ -345,8 +305,8 @@
         }
 
         .timeslot-select {
-            width: 80px;
-            padding: 6px 10px;
+            width: 100%;
+            padding: 6px 4px;
             border: 2px solid #ced4da;
             border-radius: 6px;
             font-size: 16px;
@@ -357,9 +317,10 @@
             appearance: none;
             background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
             background-repeat: no-repeat;
-            background-position: right 6px center;
-            background-size: 14px;
-            padding-right: 28px;
+            background-position: right 4px center;
+            background-size: 12px;
+            padding-right: 20px;
+            box-sizing: border-box;
         }
 
         .timeslot-select:focus {
@@ -414,12 +375,12 @@
         }
 
         .calendar-grid {
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+            overflow-x: hidden;
         }
 
         .calendar-table {
             width: 100%;
+            table-layout: fixed;
             border-collapse: collapse;
             background: white;
             border-radius: 8px;
@@ -457,13 +418,29 @@
             font-weight: 600;
             font-size: 12px;
             color: #495057;
-            padding: 10px 8px;
-            white-space: nowrap;
+            padding: 8px;
             text-align: left;
             position: sticky;
             left: 0;
             z-index: 5;
             box-shadow: 2px 0 4px rgba(0, 0, 0, 0.05);
+            width: 14%;
+        }
+
+        .time-cell-label {
+            white-space: nowrap;
+            margin-bottom: 4px;
+            font-size: 10px;
+            line-height: 1.2;
+        }
+
+        .time-cell-label strong {
+            font-size: 11px;
+        }
+
+        .time-cell .bulk-row-select {
+            width: 100%;
+            box-sizing: border-box;
         }
 
         .calendar-legend {
@@ -749,34 +726,7 @@
             .calendar-table th,
             .calendar-table .time-cell {
                 font-size: 10px;
-                padding: 6px 4px;
-            }
-
-            /* Sticky timeslot column on mobile */
-            .calendar-table th:first-child,
-            .calendar-table .time-cell {
-                min-width: 80px;
-                max-width: 80px;
-            }
-
-            /* Adjust day columns for mobile */
-            .calendar-table th:not(:first-child) {
-                min-width: 70px;
-            }
-
-            /* Ensure horizontal scrolling hint on mobile */
-            .calendar-grid {
-                position: relative;
-            }
-
-            .calendar-grid::after {
-                content: '← スクロール / Scroll →';
-                display: block;
-                text-align: center;
-                font-size: 11px;
-                color: #6c757d;
-                margin-top: 8px;
-                font-style: italic;
+                padding: 4px;
             }
 
             .confirmation-field {
@@ -789,50 +739,6 @@
                 align-items: flex-start;
             }
 
-            .progress-bar-container {
-                padding: 15px 20px;
-            }
-        }
-
-        /* Auto-save indicator */
-        .auto-save-indicator {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background: white;
-            padding: 12px 20px;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-            display: none;
-            align-items: center;
-            gap: 10px;
-            font-size: 14px;
-            z-index: 999;
-        }
-
-        .auto-save-indicator.show {
-            display: flex;
-            animation: slideInUp 0.3s ease;
-        }
-
-        @keyframes slideInUp {
-            from {
-                transform: translateY(100px);
-                opacity: 0;
-            }
-            to {
-                transform: translateY(0);
-                opacity: 1;
-            }
-        }
-
-        .spinner {
-            width: 16px;
-            height: 16px;
-            border: 2px solid #667eea;
-            border-top-color: transparent;
-            border-radius: 50%;
-            animation: spin 0.8s linear infinite;
         }
 
         @keyframes spin {
@@ -852,24 +758,12 @@
                 <span class="label">校舎 / Campus:</span>
                 <span class="value" id="campusValue">Shibuya</span>
             </div>
-            <div class="progress-percentage" id="headerProgress">0%</div>
-        </div>
-
-        <div class="progress-bar-container">
-            <div class="progress-info">
-                <span class="progress-text">プロフィール完成度 / Profile Completeness</span>
-                <span class="progress-percentage" id="progressPercentage">0%</span>
-            </div>
-            <div class="progress-bar">
-                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
-            </div>
         </div>
 
         <div class="form-content">
             <div class="instruction-box">
                 <p>👨‍🏫 教師の皆様へ：以下の情報をご入力ください。学歴、指導可能科目、および指導可能時間を更新できます。</p>
                 <p><strong>For Teachers:</strong> Please fill out the information below. Update your educational background, eligible subjects, and availability.</p>
-                <p>💾 フォームは60秒ごとに自動保存されます。後で続きから入力することも可能です。</p>
             </div>
 
             <form id="teacherForm">
@@ -878,28 +772,178 @@
                     <div class="section-title">学歴 / Educational Background</div>
                     <p class="section-description">卒業した学校をご入力ください。 / Please enter your educational history.</p>
 
-                    <div class="form-group">
-                        <label for="juniorHighSchool">卒業中学校 / Graduated Junior High School</label>
-                        <input type="text" id="juniorHighSchool" name="juniorHighSchool" placeholder="例: ○○市立△△中学校">
-                        <span class="help-text">卒業した中学校名を入力してください / Enter the name of your junior high school</span>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="juniorHighSchool">卒業中学校名 / Graduated Junior High School Name</label>
+                            <input type="text" id="juniorHighSchool" name="juniorHighSchool" placeholder="例: ○○市立△△中学校">
+                            <span class="help-text">卒業した中学校名を入力してください / Enter the name of your junior high school</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="juniorHighSchoolType">中学校種別 / Junior High School Type</label>
+                            <select id="juniorHighSchoolType" name="juniorHighSchoolType">
+                                <option value="">選択してください / Select</option>
+                                <option value="public">公立 / Public</option>
+                                <option value="private">私立 / Private</option>
+                                <option value="national">国立 / National</option>
+                            </select>
+                            <span class="help-text">学校の種別を選択してください / Select school type</span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="highSchool">卒業高校名 / Graduated High School Name</label>
+                            <input type="text" id="highSchool" name="highSchool" placeholder="例: ○○県立△△高等学校">
+                            <span class="help-text">卒業した高校名を入力してください / Enter the name of your high school</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="highSchoolType">高校種別 / High School Type</label>
+                            <select id="highSchoolType" name="highSchoolType">
+                                <option value="">選択してください / Select</option>
+                                <option value="public">公立 / Public</option>
+                                <option value="private">私立 / Private</option>
+                                <option value="national">国立 / National</option>
+                            </select>
+                            <span class="help-text">学校の種別を選択してください / Select school type</span>
+                        </div>
                     </div>
 
                     <div class="form-group">
-                        <label for="highSchool">卒業高校 / Graduated High School</label>
-                        <input type="text" id="highSchool" name="highSchool" placeholder="例: ○○県立△△高等学校">
-                        <span class="help-text">卒業した高校名を入力してください / Enter the name of your high school</span>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="university">卒業（在籍）大学 / Graduated (Current) University</label>
+                        <label for="university">卒業（在籍）大学名 / Graduated (Current) University Name</label>
                         <input type="text" id="university" name="university" placeholder="例: ○○大学 △△学部">
                         <span class="help-text">卒業した、または在籍中の大学名を入力してください / Enter your university (graduated or current)</span>
                     </div>
 
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>大学卒業年月 / University Graduate Year and Month</label>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                                <select id="universityGradYear" name="universityGradYear" class="grad-year-select">
+                                    <option value="">年 / Year</option>
+                                </select>
+                                <select id="universityGradMonth" name="universityGradMonth">
+                                    <option value="">月 / Month</option>
+                                    <option value="01">1月 / Jan</option>
+                                    <option value="02">2月 / Feb</option>
+                                    <option value="03">3月 / Mar</option>
+                                    <option value="04">4月 / Apr</option>
+                                    <option value="05">5月 / May</option>
+                                    <option value="06">6月 / Jun</option>
+                                    <option value="07">7月 / Jul</option>
+                                    <option value="08">8月 / Aug</option>
+                                    <option value="09">9月 / Sep</option>
+                                    <option value="10">10月 / Oct</option>
+                                    <option value="11">11月 / Nov</option>
+                                    <option value="12">12月 / Dec</option>
+                                </select>
+                            </div>
+                            <span class="help-text">卒業年月（在籍中の場合は予定） / Month/year of graduation (or expected)</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="universityGradStatus">大学卒業状況 / University Graduation Status</label>
+                            <select id="universityGradStatus" name="universityGradStatus">
+                                <option value="">選択してください / Select</option>
+                                <option value="graduate">卒業 / Graduate</option>
+                                <option value="withdrew">中退 / Withdrew</option>
+                                <option value="enrolled">在学中 / Currently Enrolled</option>
+                            </select>
+                        </div>
+                    </div>
+
                     <div class="form-group">
-                        <label for="postgraduate">大学院 / Postgraduate School</label>
+                        <label for="universityEntryType">大学入試種別 / University Entry Exam Type</label>
+                        <select id="universityEntryType" name="universityEntryType">
+                            <option value="">選択してください / Select</option>
+                            <option value="general">一般 / General</option>
+                            <option value="recommendation">推薦 / Recommendation</option>
+                        </select>
+                        <span class="help-text">入学試験の種別を選択してください / Select the type of entrance exam</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="postgraduate">大学院名 / Postgraduate School Name</label>
                         <input type="text" id="postgraduate" name="postgraduate" placeholder="例: ○○大学大学院 △△研究科">
                         <span class="help-text">該当する場合は大学院名を入力してください / Enter postgraduate school if applicable</span>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>大学院卒業年月 / Postgraduate Graduate Year and Month</label>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                                <select id="postgraduateGradYear" name="postgraduateGradYear" class="grad-year-select">
+                                    <option value="">年 / Year</option>
+                                </select>
+                                <select id="postgraduateGradMonth" name="postgraduateGradMonth">
+                                    <option value="">月 / Month</option>
+                                    <option value="01">1月 / Jan</option>
+                                    <option value="02">2月 / Feb</option>
+                                    <option value="03">3月 / Mar</option>
+                                    <option value="04">4月 / Apr</option>
+                                    <option value="05">5月 / May</option>
+                                    <option value="06">6月 / Jun</option>
+                                    <option value="07">7月 / Jul</option>
+                                    <option value="08">8月 / Aug</option>
+                                    <option value="09">9月 / Sep</option>
+                                    <option value="10">10月 / Oct</option>
+                                    <option value="11">11月 / Nov</option>
+                                    <option value="12">12月 / Dec</option>
+                                </select>
+                            </div>
+                            <span class="help-text">卒業年月（在籍中の場合は予定） / Month/year of graduation (or expected)</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="postgraduateGradStatus">大学院卒業状況 / Postgraduate Graduation Status</label>
+                            <select id="postgraduateGradStatus" name="postgraduateGradStatus">
+                                <option value="">選択してください / Select</option>
+                                <option value="graduate">卒業 / Graduate</option>
+                                <option value="withdrew">中退 / Withdrew</option>
+                                <option value="enrolled">在学中 / Currently Enrolled</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="postgraduateEntryType">大学院入試種別 / Postgraduate Entry Exam Type</label>
+                        <select id="postgraduateEntryType" name="postgraduateEntryType">
+                            <option value="">選択してください / Select</option>
+                            <option value="general">一般 / General</option>
+                            <option value="recommendation">推薦 / Recommendation</option>
+                        </select>
+                        <span class="help-text">入学試験の種別を選択してください / Select the type of entrance exam</span>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="eiken">英検級 / Eiken Level</label>
+                            <select id="eiken" name="eiken">
+                                <option value="">選択してください / Select</option>
+                                <option value="1">1級 / Level 1</option>
+                                <option value="pre1">準1級 / Pre-1</option>
+                                <option value="2">2級 / Level 2</option>
+                                <option value="pre2">準2級 / Pre-2</option>
+                                <option value="3">3級 / Level 3</option>
+                                <option value="4">4級 / Level 4</option>
+                            </select>
+                            <span class="help-text">英検の級を選択してください / Select your Eiken level</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="toeic">TOEICスコア / TOEIC Score</label>
+                            <input type="number" id="toeic" name="toeic" placeholder="例: 850" min="10" max="990">
+                            <span class="help-text">TOEICスコア（10-990）/ TOEIC score (10-990)</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="toefl">TOEFLスコア / TOEFL Score</label>
+                        <input type="number" id="toefl" name="toefl" placeholder="例: 100" min="0" max="120">
+                        <span class="help-text">TOEFLスコア（0-120）/ TOEFL score (0-120)</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="remarks">その​他科目、​資格等 / Other subjects, qualifications, etc.</label>
+                        <textarea id="remarks" name="remarks" placeholder="その他、特記事項があればご記入ください / Enter any additional remarks here"></textarea>
+                        <span class="help-text">自由記述欄 / Free text field</span>
                     </div>
                 </div>
 
@@ -1146,8 +1190,8 @@
                             <strong>週間スケジュール / Weekly Schedule</strong>
                         </div>
                         <p class="calendar-instructions">
-                            💡 各タイムスロットのドロップダウンから可否を選択してください。<br>
-                            Select availability status from dropdown for each timeslot.<br>
+                            💡 各セルで個別に選択、列上部の <strong>↕ 全時間</strong> で曜日まとめて設定、左端の小ドロップダウンで時間帯まとめて設定できます。<br>
+                            Set each cell individually, use <strong>↕ 全時間</strong> at the top of a column to fill an entire day, or the small dropdown in each timeslot label to fill all days for that timeslot.<br>
                             <strong>◯</strong> レギュラー可能 / <strong>△</strong> スポット可能 / <strong>×</strong> 不可 / <strong>-</strong> 未選択
                         </p>
 
@@ -1163,6 +1207,9 @@
                                         <th>金 / Fri</th>
                                         <th>土 / Sat</th>
                                         <th>日 / Sun</th>
+                                    </tr>
+                                    <tr id="dayBulkRow">
+                                        <!-- Day bulk selects populated by JS -->
                                     </tr>
                                 </thead>
                                 <tbody id="calendarBody">
@@ -1188,8 +1235,6 @@
 
                         <div class="calendar-actions">
                             <button type="button" class="btn-small btn-secondary" id="clearAvailability">すべてクリア / Clear All</button>
-                            <button type="button" class="btn-small btn-secondary" id="fillWeekdays">平日を選択 / Select Weekdays</button>
-                            <button type="button" class="btn-small btn-secondary" id="fillWeekends">週末を選択 / Select Weekends</button>
                         </div>
                     </div>
                 </div>
@@ -1240,13 +1285,7 @@
         </div>
     </div>
 
-    <!-- Auto-save Indicator -->
-    <div class="auto-save-indicator" id="autoSaveIndicator">
-        <div class="spinner"></div>
-        <span>自動保存中... / Auto-saving...</span>
-    </div>
-
-    <script>
+<script>
         // Get URL parameters
         const urlParams = new URLSearchParams(window.location.search);
         const campus = urlParams.get('campus') || 'Shibuya';
@@ -1257,44 +1296,6 @@
         let availabilityData = {};
         let selectedSubjects = {}; // Changed to object to store level (maru/sankaku)
 
-        // Progress tracking
-        const requiredFields = [
-            // No required fields - all educational background fields are optional
-            // Progress is based on completion of sections
-        ];
-
-        function updateProgress() {
-            let totalSections = 3;
-            let completedSections = 0;
-
-            // Section 1: Educational Background (count filled fields)
-            const eduFields = ['juniorHighSchool', 'highSchool', 'university', 'postgraduate'];
-            const filledEduFields = eduFields.filter(id => {
-                const field = document.getElementById(id);
-                return field && field.value.trim();
-            }).length;
-
-            if (filledEduFields > 0) {
-                completedSections += filledEduFields / eduFields.length;
-            }
-
-            // Section 2: Subjects
-            if (Object.keys(selectedSubjects).length > 0) {
-                completedSections += 1;
-            }
-
-            // Section 3: Availability
-            const availSlots = Object.keys(availabilityData).length;
-            if (availSlots >= 5) {
-                completedSections += 1;
-            }
-
-            const percentage = Math.min(100, Math.round((completedSections / totalSections) * 100));
-
-            document.getElementById('progressPercentage').textContent = percentage + '%';
-            document.getElementById('headerProgress').textContent = percentage + '%';
-            document.getElementById('progressFill').style.width = percentage + '%';
-        }
 
         // Initialize availability calendar
         function initCalendar() {
@@ -1310,13 +1311,77 @@
             ];
 
             const days = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
-            const tbody = document.getElementById('calendarBody');
+            const bulkOptions = [
+                { value: '', text: '-' },
+                { value: 'batsu', text: '×' },
+                { value: 'sankaku', text: '△' },
+                { value: 'maru', text: '◯' }
+            ];
 
+            function makeBulkSelect(cls) {
+                const sel = document.createElement('select');
+                sel.className = 'timeslot-select ' + cls;
+                bulkOptions.forEach(opt => {
+                    const o = document.createElement('option');
+                    o.value = opt.value; o.textContent = opt.text;
+                    sel.appendChild(o);
+                });
+                return sel;
+            }
+
+            // Build day-bulk row in thead (vertical: fill all timeslots for a day)
+            const dayBulkRow = document.getElementById('dayBulkRow');
+            const labelTh = document.createElement('th');
+            labelTh.textContent = '↕ 全時間';
+            labelTh.style.cssText = 'font-size:12px; background:linear-gradient(135deg,#667eea 0%,#764ba2 100%); position:sticky; left:0; z-index:10;';
+            dayBulkRow.appendChild(labelTh);
+
+            days.forEach(day => {
+                const th = document.createElement('th');
+                th.style.background = 'linear-gradient(135deg,#667eea 0%,#764ba2 100%)';
+                const sel = makeBulkSelect('bulk-day-select');
+                sel.dataset.bulkDay = day;
+                sel.title = '曜日全コマを一括設定 / Fill all slots for this day';
+                sel.addEventListener('change', (e) => {
+                    const val = e.target.value;
+                    document.querySelectorAll(`.timeslot-select[data-day="${day}"]:not(.bulk-day-select)`).forEach(s => {
+                        s.value = val;
+                        const key = `${s.dataset.day}-${s.dataset.timeslot}`;
+                        if (val === '' || val === 'batsu') delete availabilityData[key];
+                        else availabilityData[key] = { day: s.dataset.day, timeslot: s.dataset.timeslot, status: val };
+                    });
+                });
+                th.appendChild(sel);
+                dayBulkRow.appendChild(th);
+            });
+
+            // Build timeslot rows
+            const tbody = document.getElementById('calendarBody');
             timeslots.forEach(slot => {
                 const row = document.createElement('tr');
+
+                // Time cell with row-bulk select embedded (always visible — sticky left)
                 const timeCell = document.createElement('td');
                 timeCell.className = 'time-cell';
-                timeCell.innerHTML = `<strong>${slot.code}</strong><br><span style="font-size: 11px;">${slot.time}</span>`;
+
+                const rowBulkSel = makeBulkSelect('bulk-row-select');
+                rowBulkSel.dataset.bulkTimeslot = slot.code;
+                rowBulkSel.title = '同時間帯の全曜日を一括設定 / Fill all days for this timeslot';
+                rowBulkSel.addEventListener('change', (e) => {
+                    const val = e.target.value;
+                    document.querySelectorAll(`.timeslot-select[data-timeslot="${slot.code}"]:not(.bulk-row-select)`).forEach(s => {
+                        s.value = val;
+                        const key = `${s.dataset.day}-${s.dataset.timeslot}`;
+                        if (val === '' || val === 'batsu') delete availabilityData[key];
+                        else availabilityData[key] = { day: s.dataset.day, timeslot: s.dataset.timeslot, status: val };
+                    });
+                });
+
+                const labelDiv = document.createElement('div');
+                labelDiv.className = 'time-cell-label';
+                labelDiv.innerHTML = `<strong>${slot.code}</strong> <span style="font-size:11px;">${slot.time}</span>`;
+                timeCell.appendChild(labelDiv);
+                timeCell.appendChild(rowBulkSel);
                 row.appendChild(timeCell);
 
                 days.forEach(day => {
@@ -1326,19 +1391,10 @@
                     select.dataset.day = day;
                     select.dataset.timeslot = slot.code;
 
-                    // Add options
-                    const options = [
-                        { value: '', text: '-', title: '未選択 / Not selected' },
-                        { value: 'batsu', text: '×', title: '不可 / Not available' },
-                        { value: 'sankaku', text: '△', title: 'スポット可能 / Available for spot' },
-                        { value: 'maru', text: '◯', title: 'レギュラー可能 / Available for regular' }
-                    ];
-
-                    options.forEach(opt => {
+                    bulkOptions.forEach(opt => {
                         const option = document.createElement('option');
                         option.value = opt.value;
                         option.textContent = opt.text;
-                        option.title = opt.title;
                         select.appendChild(option);
                     });
 
@@ -1366,51 +1422,16 @@
                     status: status
                 };
             }
-            updateProgress();
         }
 
         // Calendar actions
         document.getElementById('clearAvailability').addEventListener('click', () => {
-            document.querySelectorAll('.timeslot-select').forEach(select => {
+            document.querySelectorAll('.timeslot-select, .bulk-day-select, .bulk-row-select').forEach(select => {
                 select.value = '';
             });
             availabilityData = {};
-            updateProgress();
         });
 
-        document.getElementById('fillWeekdays').addEventListener('click', () => {
-            const weekdays = ['mon', 'tue', 'wed', 'thu', 'fri'];
-            const eveningSlots = ['E', 'F', 'G']; // Evening timeslots
-            document.querySelectorAll('.timeslot-select').forEach(select => {
-                if (weekdays.includes(select.dataset.day) && eveningSlots.includes(select.dataset.timeslot)) {
-                    select.value = 'maru';
-                    const key = `${select.dataset.day}-${select.dataset.timeslot}`;
-                    availabilityData[key] = {
-                        day: select.dataset.day,
-                        timeslot: select.dataset.timeslot,
-                        status: 'maru'
-                    };
-                }
-            });
-            updateProgress();
-        });
-
-        document.getElementById('fillWeekends').addEventListener('click', () => {
-            const weekends = ['sat', 'sun'];
-            const daytimeSlots = ['S', 'A', 'B', 'C', 'D', 'E']; // Daytime timeslots
-            document.querySelectorAll('.timeslot-select').forEach(select => {
-                if (weekends.includes(select.dataset.day) && daytimeSlots.includes(select.dataset.timeslot)) {
-                    select.value = 'maru';
-                    const key = `${select.dataset.day}-${select.dataset.timeslot}`;
-                    availabilityData[key] = {
-                        day: select.dataset.day,
-                        timeslot: select.dataset.timeslot,
-                        status: 'maru'
-                    };
-                }
-            });
-            updateProgress();
-        });
 
         // Subject selection
         const subjectSelects = document.querySelectorAll('.subject-level-select');
@@ -1426,7 +1447,6 @@
                 }
 
                 updateSubjectCount();
-                updateProgress();
             });
         });
 
@@ -1459,12 +1479,6 @@
             const field = document.getElementById(fieldId);
             if (field) {
                 field.addEventListener('blur', () => validateField(fieldId));
-                field.addEventListener('input', () => {
-                    updateProgress();
-                    // Auto-save simulation
-                    clearTimeout(window.autoSaveTimer);
-                    window.autoSaveTimer = setTimeout(showAutoSave, 500);
-                });
             }
         });
 
@@ -1498,14 +1512,6 @@
             return true;
         }
 
-        function showAutoSave() {
-            const indicator = document.getElementById('autoSaveIndicator');
-            indicator.classList.add('show');
-            setTimeout(() => {
-                indicator.classList.remove('show');
-            }, 2000);
-        }
-
         // Form submission
         document.getElementById('teacherForm').addEventListener('submit', (e) => {
             e.preventDefault();
@@ -1535,9 +1541,23 @@
             formData = {
                 campus: campus,
                 juniorHighSchool: document.getElementById('juniorHighSchool').value,
+                juniorHighSchoolType: document.getElementById('juniorHighSchoolType').value,
                 highSchool: document.getElementById('highSchool').value,
+                highSchoolType: document.getElementById('highSchoolType').value,
                 university: document.getElementById('university').value,
+                universityGradYear: document.getElementById('universityGradYear').value,
+                universityGradMonth: document.getElementById('universityGradMonth').value,
+                universityGradStatus: document.getElementById('universityGradStatus').value,
+                universityEntryType: document.getElementById('universityEntryType').value,
                 postgraduate: document.getElementById('postgraduate').value,
+                postgraduateGradYear: document.getElementById('postgraduateGradYear').value,
+                postgraduateGradMonth: document.getElementById('postgraduateGradMonth').value,
+                postgraduateGradStatus: document.getElementById('postgraduateGradStatus').value,
+                postgraduateEntryType: document.getElementById('postgraduateEntryType').value,
+                eiken: document.getElementById('eiken').value,
+                toeic: document.getElementById('toeic').value,
+                toefl: document.getElementById('toefl').value,
+                remarks: document.getElementById('remarks').value,
                 subjects: selectedSubjects,
                 availability: availabilityData
             };
@@ -1549,11 +1569,55 @@
         function showConfirmation() {
             const confirmationData = document.getElementById('confirmationData');
 
+            const schoolTypeLabels = { 'public': '公立 / Public', 'private': '私立 / Private', 'national': '国立 / National' };
+            const gradStatusLabels = { 'graduate': '卒業 / Graduate', 'withdrew': '中退 / Withdrew', 'enrolled': '在学中 / Currently Enrolled' };
+            const entryTypeLabels = { 'general': '一般 / General', 'recommendation': '推薦 / Recommendation' };
+
             let educationHTML = '';
-            if (formData.juniorHighSchool) educationHTML += `<div class="confirmation-field"><span class="field-label">中学校:</span><span class="field-value">${formData.juniorHighSchool}</span></div>`;
-            if (formData.highSchool) educationHTML += `<div class="confirmation-field"><span class="field-label">高校:</span><span class="field-value">${formData.highSchool}</span></div>`;
-            if (formData.university) educationHTML += `<div class="confirmation-field"><span class="field-label">大学:</span><span class="field-value">${formData.university}</span></div>`;
-            if (formData.postgraduate) educationHTML += `<div class="confirmation-field"><span class="field-label">大学院:</span><span class="field-value">${formData.postgraduate}</span></div>`;
+
+            // Junior High School
+            if (formData.juniorHighSchool || formData.juniorHighSchoolType) {
+                if (formData.juniorHighSchool) educationHTML += `<div class="confirmation-field"><span class="field-label">中学校名:</span><span class="field-value">${formData.juniorHighSchool}</span></div>`;
+                if (formData.juniorHighSchoolType) educationHTML += `<div class="confirmation-field"><span class="field-label">中学校種別:</span><span class="field-value">${schoolTypeLabels[formData.juniorHighSchoolType]}</span></div>`;
+            }
+
+            // High School
+            if (formData.highSchool || formData.highSchoolType) {
+                if (formData.highSchool) educationHTML += `<div class="confirmation-field"><span class="field-label">高校名:</span><span class="field-value">${formData.highSchool}</span></div>`;
+                if (formData.highSchoolType) educationHTML += `<div class="confirmation-field"><span class="field-label">高校種別:</span><span class="field-value">${schoolTypeLabels[formData.highSchoolType]}</span></div>`;
+            }
+
+            // University
+            if (formData.university || formData.universityGradYear || formData.universityGradStatus || formData.universityEntryType) {
+                if (formData.university) educationHTML += `<div class="confirmation-field"><span class="field-label">大学名:</span><span class="field-value">${formData.university}</span></div>`;
+                if (formData.universityGradYear || formData.universityGradMonth) educationHTML += `<div class="confirmation-field"><span class="field-label">大学卒業年月:</span><span class="field-value">${[formData.universityGradYear, formData.universityGradMonth].filter(Boolean).join('年') + (formData.universityGradMonth ? '月' : '')}</span></div>`;
+                if (formData.universityGradStatus) educationHTML += `<div class="confirmation-field"><span class="field-label">大学卒業状況:</span><span class="field-value">${gradStatusLabels[formData.universityGradStatus]}</span></div>`;
+                if (formData.universityEntryType) educationHTML += `<div class="confirmation-field"><span class="field-label">大学入試種別:</span><span class="field-value">${entryTypeLabels[formData.universityEntryType]}</span></div>`;
+            }
+
+            // Postgraduate
+            if (formData.postgraduate || formData.postgraduateGradYear || formData.postgraduateGradStatus || formData.postgraduateEntryType) {
+                if (formData.postgraduate) educationHTML += `<div class="confirmation-field"><span class="field-label">大学院名:</span><span class="field-value">${formData.postgraduate}</span></div>`;
+                if (formData.postgraduateGradYear || formData.postgraduateGradMonth) educationHTML += `<div class="confirmation-field"><span class="field-label">大学院卒業年月:</span><span class="field-value">${[formData.postgraduateGradYear, formData.postgraduateGradMonth].filter(Boolean).join('年') + (formData.postgraduateGradMonth ? '月' : '')}</span></div>`;
+                if (formData.postgraduateGradStatus) educationHTML += `<div class="confirmation-field"><span class="field-label">大学院卒業状況:</span><span class="field-value">${gradStatusLabels[formData.postgraduateGradStatus]}</span></div>`;
+                if (formData.postgraduateEntryType) educationHTML += `<div class="confirmation-field"><span class="field-label">大学院入試種別:</span><span class="field-value">${entryTypeLabels[formData.postgraduateEntryType]}</span></div>`;
+            }
+
+            // Exam scores
+            if (formData.eiken) {
+                const eikenLabels = {
+                    '1': '1級 / Level 1',
+                    'pre1': '準1級 / Pre-1',
+                    '2': '2級 / Level 2',
+                    'pre2': '準2級 / Pre-2',
+                    '3': '3級 / Level 3',
+                    '4': '4級 / Level 4'
+                };
+                educationHTML += `<div class="confirmation-field"><span class="field-label">英検:</span><span class="field-value">${eikenLabels[formData.eiken]}</span></div>`;
+            }
+            if (formData.toeic) educationHTML += `<div class="confirmation-field"><span class="field-label">TOEIC:</span><span class="field-value">${formData.toeic}</span></div>`;
+            if (formData.toefl) educationHTML += `<div class="confirmation-field"><span class="field-label">TOEFL:</span><span class="field-value">${formData.toefl}</span></div>`;
+            if (formData.remarks) educationHTML += `<div class="confirmation-field"><span class="field-label">備考:</span><span class="field-value">${formData.remarks}</span></div>`;
 
             if (!educationHTML) {
                 educationHTML = '<div class="confirmation-field"><span class="field-value" style="color: #6c757d;">学歴情報は入力されていません / No educational background entered</span></div>';
@@ -1639,13 +1703,18 @@
         });
 
         // Initialize
-        initCalendar();
-        updateProgress();
-
-        // Add input listeners to all form fields for progress tracking
-        document.querySelectorAll('input, select, textarea').forEach(field => {
-            field.addEventListener('input', updateProgress);
+        // Populate year dropdowns (1980 to current year + 6 for expected graduation)
+        const currentYear = new Date().getFullYear();
+        document.querySelectorAll('.grad-year-select').forEach(sel => {
+            for (let y = currentYear + 6; y >= 1980; y--) {
+                const opt = document.createElement('option');
+                opt.value = y;
+                opt.textContent = y + '年';
+                sel.appendChild(opt);
+            }
         });
+
+        initCalendar();
     </script>
 </body>
 </html>
